@@ -2,7 +2,9 @@
 
 La foto de la plataforma `v1.0.0` cuando todo anda bien. En un simulacro o en un incidente, mide lo mismo y compara: lo que no calce con esta página es la primera pista. Es un documento de consulta: se busca la sección que hace falta, no se lee de corrido.
 
-**Medida el 2026-11-25 a las 13:36 UTC (10:36 en Chile),** con los perfiles `completo` y `nodered` arriba y 8 minutos de marcha estable después de arrancar Docker. MTR-01 lo lee el gateway en contenedor, y MTR-02, Node-RED. Las cifras valen para esa configuración.
+**Medida el 2026-11-25 a las 13:36 UTC (10:36 en Chile) en el equipo A,** con los perfiles `completo` y `nodered` arriba y 8 minutos de marcha estable después de arrancar Docker. MTR-01 lo lee el gateway en contenedor, y MTR-02, Node-RED. Las cifras valen para esa configuración, y las salidas de abajo son las de ese equipo.
+
+**Medida otra vez el 2026-11-26 a las 21:52 UTC (18:52 en Chile) en el equipo B,** un notebook con una base nueva y la misma configuración. Lo que depende de la configuración coincide: servicios, ritmo, rechazos y memoria. Lo que depende de la historia de cada base, como el tamaño o las particiones, está en la sección 7.
 
 ## De un vistazo
 
@@ -15,11 +17,11 @@ La foto de la plataforma `v1.0.0` cuando todo anda bien. En un simulacro o en un
 | Memoria de la API | 95 MB | 2 |
 | Mensajes por minuto en el broker | 42: 12 de MTR-01 y 30 de MTR-02 | 3 |
 | Estado retenido del gateway | `gw-norte` en `online` | 3 |
-| Filas por minuto en `lecturas` | 294: 84 de MTR-01 y 210 de MTR-02 | 4 |
-| Tamaño de `lecturas` | 201,5 MB y 2.807.769 filas, todas en `p2026_11` | 5 |
+| Filas por minuto en `lecturas` | 294: 84 de MTR-01 y 210 de MTR-02; un minuto con 7 menos por motor es un efecto de borde | 4 |
+| Tamaño de `lecturas` | Depende del equipo: 201,5 MB y 2.807.769 filas en el A | 5 y 7 |
 | Avisos y errores en el log | Ninguno en marcha normal; 11 en cada arranque de Docker | 6 |
 
-**La cuenta que une las cifras.** Cada mensaje trae las 7 variables del catálogo, y cada variable es una fila. Por eso, filas por minuto = mensajes por minuto × 7: MTR-01, 12 × 7 = 84; MTR-02, 30 × 7 = 210. Si un día no calza, algo se rechaza o se pierde entre el broker y la base.
+**La cuenta que une las cifras.** Cada mensaje trae las 7 variables del catálogo, y cada variable es una fila. Por eso, filas por minuto = mensajes por minuto × 7: MTR-01, 12 × 7 = 84; MTR-02, 30 × 7 = 210. Si un día no calza, algo se rechaza o se pierde entre el broker y la base. El 26-11, en el equipo B, la resta de dos lecturas de `/api/metricas` hechas con 60 s de diferencia dio lo mismo: 42 mensajes y 294 aceptadas.
 
 ## Antes de los comandos
 
@@ -53,6 +55,7 @@ simulador   Up 8 minutes             127.0.0.1:5020->5020/tcp
 - Los seis en `Up`. `(healthy)` solo aparece donde hay healthcheck: api y mysql lo tienen en `docker-compose.yml`, y nodered lo trae su imagen. Que gateway, mosquitto y simulador no lo digan es normal.
 - El mismo tiempo en todos: arrancaron juntos. Un servicio con menos tiempo que el resto se reinició, y eso pide mirar su log.
 - 3306, 1883 y 3000 abiertos en todas las interfaces; 5020 y 1880, solo en `127.0.0.1`.
+- OJO: en un notebook, "todas las interfaces" incluye la Wi-Fi. Si el firewall de Windows permite la entrada a Docker Desktop en el perfil Público, cualquiera en esa red llega a MySQL, al broker y a la API. El laboratorio solo necesita `localhost`; cerrar esos puertos es tema de la Fase 27.
 
 ## 2. Disponibilidad y métricas de la API
 
@@ -194,9 +197,10 @@ SQL
 ```
 
 **Qué mirar**
-- 84 y 210 por minuto, sin variación: es la cuenta del principio, mensajes × 7.
+- 84 y 210 por minuto: es la cuenta del principio, mensajes × 7.
+- OJO: un minuto con 7 filas menos (o más) en un motor es un efecto de borde, no una pérdida. `recibido_en` es la hora del `INSERT`, y el loteador escribe una vez por segundo (`intervaloMs`, en `src/api/loteador.js`). Su temporizador se atrasa un poco en cada vuelta (7 ms en 11 s, medido el 26-11) y, cuando cruza el segundo exacto, la lectura de las :59 queda escrita en el :00 del minuto siguiente. En el equipo B, el minuto 21:52 trajo 77 y 203 filas. Para confirmarlo, cambia `l.recibido_en` por `l.ts` en las tres líneas de la consulta: contado por la hora del equipo, ese minuto tenía sus 84 y 210.
 - Si bajan todos los motores a la vez, mira la ingesta y la base: la API, el loteador y MySQL. Si baja uno solo, mira primero su camino: su gateway y sus mensajes en el broker (sección 3).
-- OJO: `recibido_en` no tiene índice, así que la consulta recorre la tabla entera (`type: ALL` en el `EXPLAIN`). Hoy tarda unos 2 s, y tardará más a medida que la tabla crezca.
+- OJO: `recibido_en` no tiene índice, así que la consulta recorre la tabla entera (`type: ALL` en el `EXPLAIN`). En el equipo A tarda unos 2 s (1,4 s en el B), y tardará más a medida que la tabla crezca.
 
 ## 5. Tamaño de cada tabla
 
@@ -253,8 +257,8 @@ SQL
 
 **Qué mirar**
 - `lecturas` es casi todo: 201,5 MB, con 125,8 de datos y 75,7 de índices. Las demás juntas no llegan a 1 MB.
-- OJO: `filas_aprox` es una estimación de InnoDB. Dice 2.422.624, y el `COUNT(*)` real es 2.807.769, un 16 % más. Para comparar, usa `filas_exactas`.
-- Todas las filas están en `p2026_11`. Las particiones de diciembre a febrero y la reserva `p_futuro` están vacías. Desde el 1 de diciembre a las 00:00 UTC, las filas nuevas caen en `p2026_12`.
+- OJO: `filas_aprox` es una estimación de InnoDB. Dice 2.422.624, y el `COUNT(*)` real es 2.807.769, un 16 % más. Para comparar, usa `filas_exactas`. En una tabla chica recién creada puede decir 0: en la base nueva del equipo B, `variables` decía 0 y tiene 7.
+- En el equipo A, todas las filas están en `p2026_11`. Las particiones de diciembre a febrero y la reserva `p_futuro` están vacías. Desde el 1 de diciembre a las 00:00 UTC, las filas nuevas caen en `p2026_12`. Una base nueva no tiene particiones: la segunda consulta devuelve una sola fila, con `NULL` (sección 7).
 - A 294 filas por minuto entran unas 423.000 filas al día. Con unos 75 bytes por fila, índices incluidos, son unos 30 MB diarios.
 
 ## 6. Últimos avisos y errores del log
@@ -305,8 +309,50 @@ api-1      | {"ts":"2026-11-25T13:28:59.060Z","nivel":"aviso","evento":"motor_en
 
 **Un mensaje perdido en cada arranque.** `mqtt_mensaje_fallido` es un mensaje de MTR-01 que falló antes de llegar al loteador. mqtt.js ya lo había confirmado al broker (ver el OJO de `src/api/ingesta-mqtt.js`, línea 70), así que nadie lo reenvía: sus 7 lecturas no existen. Pasó en los dos arranques. Si en un simulacro aparece `mqtt_mensaje_fallido` sin un arranque de por medio, ya no es ruido.
 
+**La primera partida de una base nueva** (equipo B, 26-11) deja otro patrón, de 16 eventos:
+- 10 `motor_en_silencio`, no 8: en el primer chequeo, ningún motor tenía `estado_actual`, tampoco MTR-01 ni MTR-02. En las partidas siguientes son 8.
+- Sin los 3 `ECONNREFUSED`: `docker compose up` respeta el `depends_on`. Solo aparecen cuando Docker Desktop reinicia todo de golpe.
+- 6 eventos MQTT entre las 21:40:35 y las 21:40:44 UTC: `ENOTFOUND mosquitto` y dos `mqtt_sin_conexion` en la API; `ENOTFOUND`, `mqtt_sin_enlace` y `Not authorized` en el gateway. Mosquitto arranca sin `mosquitto/passwd`, termina con `Unable to open pwfile` y se reinicia cada segundo, hasta que `claves-mqtt.sh` crea el archivo. Después del `Not authorized`, el gateway ya no reintenta: ver `docs/RUNBOOK.md`, procedimiento 5.
+
+## 7. Por equipo
+
+Las cifras de las secciones 1 a 4 dependen de la configuración y valen en cualquier equipo. Las de esta tabla dependen de la historia de cada base o del hardware, y se miden en cada uno.
+
+- **Equipo A:** donde se midió esta página el 2026-11-25. Su base viene de las fases 0 a 14, con particiones hechas a mano.
+- **Equipo B:** un notebook, medido el 2026-11-26. Su base es nueva: la crearon los scripts de `sql/`, y `npm run volumen` corrió antes de levantar los gateways.
+
+| Qué | Equipo A | Equipo B | Por qué difiere |
+|---|---|---|---|
+| Filas exactas de `lecturas` | 2.807.769 | 2.422.686 | En B, 2.419.200 son sintéticas y el resto viene del simulador |
+| Tamaño de `lecturas` | 201,5 MB | 186,3 MB | B tiene menos filas |
+| Particiones | 6; todas las filas en `p2026_11` | Ninguna | `sql/` no las crea. A las tiene por `practica/rendimiento.sql` (Fase 11) y por un `REORGANIZE` a mano del 24-11: es deriva hasta la Fase 16 |
+| Consulta de la sección 4 | Unos 2 s | 1,4 s | Recorre la tabla entera |
+| `npm run volumen` | 21 s | 67,6 s | B escribe unas 3 veces más lento |
+| `lecturas_hora` | 6.772 filas | 0 al medir; 60 después de las 22:05 UTC | El evento corre al minuto :05 de cada hora. En B, la hora 21 de MTR-01 y MTR-02 mezcla datos sintéticos y del simulador |
+| `claves_api` | 2 | 0 | Se crean con `npm run clave-api` |
+| `auditoria_accesos` | 25 | 3 | Una fila por petición autenticada |
+| `estado_actual` | 16 (estimación) | 14: 7 variables de MTR-01 y 7 de MTR-02 | En B, MTR-03 no tiene datos |
+| `ultimo_dato` de MTR-03 | 2026-11-16 | `null` | En B nunca corrió `npm run can` |
+| Versiones | Sin anotar | MySQL 8.4.13, Mosquitto 2.1.4, Node-RED 5.0.10 (con Node 24.22.3) y la app con Node 26.13.1 | Las imágenes usan tags flotantes, como `mysql:8.4`: cada `pull` puede traer otro parche |
+
+Las versiones se leen así:
+
+```bash
+docker compose exec -T mysql mysqld --version
+docker compose logs mosquitto --no-log-prefix | grep -m1 'mosquitto version'
+docker compose logs nodered --no-log-prefix | grep -m2 -E 'Node-RED version|Node.js  version'
+docker compose exec -T api node -v
+```
+
+**OJO en el equipo B: la espera moderna congela el laboratorio.** Con la pantalla apagada, Windows entra en espera moderna y congela la máquina virtual de Docker con todo adentro: el simulador, el gateway, Node-RED, el broker y la API. Nadie mide, y quedan huecos en todos los motores a la vez, sin errores en ningún log ni descartes. El 26-11 pasó de 22:48 a 22:54, de 22:56 a 23:32 y de 23:42 a 00:34 UTC. Mientras el laboratorio corra, deja la pantalla y la suspensión en "Nunca" con el cargador. Para confirmarlo, en PowerShell (las horas salen en la hora de Chile; 506 entra en espera y 507 sale):
+
+```powershell
+Get-WinEvent -FilterHashtable @{ LogName = 'System'; ProviderName = 'Microsoft-Windows-Kernel-Power'; Id = 506, 507 } -MaxEvents 20 | Select-Object TimeCreated, Id
+```
+
 ## Cuándo medir de nuevo
 
 - Cuando cambie la configuración: otro perfil, más equipos, otro `GATEWAY_EQUIPOS` o una imagen nueva.
 - Cuando una fase cambie el camino del dato; por ejemplo, la flota simulada de la Fase 18.
+- En otro equipo: mide las secciones 1 a 6 y agrega su columna en la sección 7.
 - Actualiza esta página con la fecha nueva. La versión anterior queda en Git: `git log -p docs/simulacros/linea-base.md`.

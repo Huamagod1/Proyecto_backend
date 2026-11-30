@@ -19,6 +19,7 @@ Instrucciones para el agente cuando Fernando escribe `simulacro` (protocolo comp
 8. **Al terminar:** revierte, vuelve a comprobar el estado sano y prepara la ficha con la cronología real. Él escribe el diagnóstico y las lecciones.
 9. **Si al revertir algo no vuelve a estar sano,** detente y avisa. Nunca uses `docker compose down -v`, `DROP TABLE` ni `rm -rf`.
 10. **Nunca muestres en el chat el valor de una clave.** Edita `.env` con `sed` y usa las claves dentro de los contenedores, como hacen los scripts del repositorio.
+11. **Si entre el reporte y su siguiente mensaje pasa más de una hora,** revierte antes de seguir y anota el simulacro como interrumpido. Una falla aplicada por horas deja de ser un ejercicio: en el escenario 1, el loteador llega a su tope a las 2 h 50 min.
 
 ## 2. Ayudas y estado sano
 
@@ -39,6 +40,8 @@ respaldar() { mkdir -p datos/simulacro && cp .env datos/simulacro/env.antes; }
 
 OJO: MTR-03 solo recibe datos cuando alguien corre `npm run can`. Que esté en silencio es lo normal en el laboratorio, y debería figurar así en `linea-base.md`.
 
+OJO: en un notebook, pídele antes de confirmar que deje la pantalla y la suspensión en "Nunca" con el cargador. La espera moderna de Windows congela el laboratorio entero y deja huecos que se confunden con la falla (`linea-base.md`, sección 7).
+
 ## 3. Escenarios de nivel 1
 
 Formato de cada uno: reporte · precondición · aplicar · evidencia · datos · pistas · revertir · lección.
@@ -49,9 +52,9 @@ Formato de cada uno: reporte · precondición · aplicar · evidencia · datos �
 - **Aplicar:** `docker compose stop mysql`.
 - **Evidencia:**
   - `/api/salud` responde 200, y `/api/listo` responde 503 con `db: "error"`;
-  - el log de la API repite `loteador_escritura_fallida` cada segundo, y aparece `detector_silencio_fallido`;
+  - el log de la API repite `loteador_escritura_fallida`, y aparece `detector_silencio_fallido`. Con `mysql` detenido, cada intento tarda en fallar (`ENOTFOUND`, `EAI_AGAIN`): el 26-11 hubo uno cada ~14 s, no uno por segundo;
   - el login falla, así que `/api/metricas` no está disponible: hay que diagnosticar con los logs.
-- **Datos:** no se pierden mientras la API siga viva. El loteador guarda en memoria hasta 50.000 filas (unas 5 horas con dos motores) y reintenta cada segundo. **Si alguien reinicia la API ahora, se pierde todo lo pendiente**, porque esos mensajes ya se confirmaron al broker.
+- **Datos:** no se pierden mientras la API siga viva. El loteador guarda en memoria hasta 50.000 filas: unas 5 horas si el gateway lee los dos motores cada 5 s (168 filas por minuto), y unas 2 h 50 min con la configuración de la línea base, con Node-RED leyendo MTR-02 cada 2 s (294 filas por minuto). **Si alguien reinicia la API ahora, se pierde todo lo pendiente**, porque esos mensajes ya se confirmaron al broker.
 - **Pistas:** (1) Compara `/api/salud` con `/api/listo`. (2) ¿Qué dependencia marca `/api/listo` como caída? (3) `docker compose ps mysql`.
 - **Revertir:** `docker compose start mysql` y espera *healthy*. El loteador escribe lo pendiente solo.
 - **Lección:** vivo no es lo mismo que listo, y "reiniciar por si acaso" habría perdido datos. Lo mejora la Fase 26 (diario local antes de confirmar).
@@ -62,7 +65,7 @@ Formato de cada uno: reporte · precondición · aplicar · evidencia · datos �
 - **Aplicar:** `respaldar`, después `sed -i 's/^MQTT_CLAVE=.*/&x/' .env` y `docker compose --profile completo up -d api`.
 - **Evidencia:**
   - `/api/listo` → `mqtt: "error"`;
-  - el log de la API repite `mqtt_error` con *Not authorized* cada 2 s;
+  - el log de la API muestra un `mqtt_error` con *Not authorized* y después calla: mqtt.js 5.16.1 no reintenta tras un CONNACK de error (`docs/RUNBOOK.md`, procedimiento 5, que él ya leyó);
   - el log del broker rechaza a `api-ingesta`;
   - `mosquitto_sub` con la clave del `.env` también falla. Es una pista fuerte.
 - **Datos:** no se pierden. La sesión persistente de `api-ingesta` (con `clean: false`) acumula los mensajes en el broker, hasta 100.000, y los entrega al volver.
@@ -117,7 +120,7 @@ Formato de cada uno: reporte · precondición · aplicar · evidencia · datos �
 ### 6. Unit ID equivocado
 
 - **Reporte:** "Hay alerta de silencio solo en MTR-01. MTR-02 está bien."
-- **Aplicar:** `respaldar`, después `sed -i 's/^GATEWAY_EQUIPOS=.*/GATEWAY_EQUIPOS=3:MTR-01,2:MTR-02/' .env` y `docker compose --profile completo up -d gateway`.
+- **Aplicar:** `respaldar`, después `sed -i 's/^GATEWAY_EQUIPOS=1:MTR-01/GATEWAY_EQUIPOS=3:MTR-01/' .env` y `docker compose --profile completo up -d gateway`. Confirma con `grep '^GATEWAY_EQUIPOS=' .env`. OJO: con Node-RED leyendo MTR-02, como en la línea base, no agregues `2:MTR-02`: habría dos lectores sobre el mismo equipo (escenario 12).
 - **Evidencia:** el log del gateway repite `equipo_sin_respuesta` con `motor: MTR-01`, `unitId: 3` y la excepción Modbus 11 (el equipo detrás del gateway no responde).
 - **Datos:** **hueco real e irrecuperable.** Nadie leyó el equipo. El buffer protege el enlace, no la lectura.
 - **Pistas:** (1) ¿El problema está antes o después del gateway? (2) Lee el log del gateway filtrando por MTR-01. (3) ¿Qué significa la excepción 11 y a qué Unit ID se le pregunta?
@@ -194,16 +197,16 @@ Formato de cada uno: reporte · precondición · aplicar · evidencia · datos �
 
 ### 12. Dos lectores sobre el mismo equipo
 
-- **Precondición:** existe el volumen `telemetria_datos-nodered` con el flujo de la Fase 10 (`docker volume ls`), y `GATEWAY_EQUIPOS` incluye `2:MTR-02`.
+- **Precondición:** Node-RED lee MTR-02 y `GATEWAY_EQUIPOS` es `1:MTR-01`, como en la línea base.
 - **Reporte:** "MTR-02 tiene más del triple de lecturas que MTR-01 en la última hora. ¿Está bien?"
-- **Aplicar:** `docker compose --profile nodered up -d nodered`. El gateway sigue leyendo MTR-02.
+- **Aplicar:** `respaldar`, después `sed -i 's/^GATEWAY_EQUIPOS=1:MTR-01$/GATEWAY_EQUIPOS=1:MTR-01,2:MTR-02/' .env` y `docker compose --profile completo up -d gateway`: ahora el gateway también lee MTR-02. Sin Node-RED y con `2:MTR-02` en el gateway, el camino es el inverso: `docker compose --profile nodered up -d nodered`, y se revierte con `docker compose stop nodered`.
 - **Evidencia:**
   - el conteo por minuto da unas 12 por variable para MTR-01 y unas 42 para MTR-02;
   - `mosquitto_sub` muestra mensajes de MTR-02 con `"gateway":"gw-norte"` y con `"gateway":"node-red"`;
   - `lecturas` no guarda el gateway, así que en la base no se ve el origen.
 - **Datos:** no se pierden. Hay de más: dos series intercaladas con horas distintas, que la PK no puede deduplicar.
 - **Pistas:** (1) ¿Cada cuánto llegan las lecturas de MTR-02? (2) Escucha el tópico de MTR-02 y mira el campo `gateway`.
-- **Revertir:** `docker compose stop nodered`.
+- **Revertir:** `cp datos/simulacro/env.antes .env` y `docker compose --profile completo up -d gateway`.
 - **Lección:** un solo lector por equipo. En RS485, dos maestros además se pisan y leen basura. Lo mejoran la Fase 18 (`perfil` y `seq` en el mensaje) y la Fase 20.
 
 ### 13. Cola del broker demasiado chica

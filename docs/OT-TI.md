@@ -405,6 +405,7 @@ Esto es orientación técnica, no asesoría legal: el alcance de cada ley en la 
 | Centinela | Valor reservado que significa "no hay medición" y no un número |
 | CI (integración continua) | Pruebas y construcción automáticas en cada cambio propuesto |
 | Clase de muestreo | Grupo de variables que se leen con el mismo período |
+| Código de razón (MQTT) | El número con que el broker responde a un CONNECT: 0 acepta y 5 rechaza (*Not authorized*, en MQTT 3.1.1; en MQTT 5 es el 135). Tras un rechazo, mqtt.js deja de reintentar, salvo con `reconnectOnConnackError` |
 | Coherencia cruzada | Que las variables de un mismo instante cumplan entre sí las leyes de la física |
 | Comando y consigna | El comando pide una acción; la consigna fija un valor objetivo |
 | Compatibilidad hacia atrás | Lo nuevo sigue funcionando con la versión anterior de quien lo usa |
@@ -428,6 +429,7 @@ Esto es orientación técnica, no asesoría legal: el alcance de cada ley en la 
 | DM1, SPN y FMI | En J1939: el mensaje de fallas activas; la variable afectada; el modo de falla |
 | DMZ industrial | Zona intermedia entre la planta y el resto. Los dos lados llegan a ella y ninguno la atraviesa |
 | ECU | Unidad de control electrónico del motor |
+| Efecto de borde | Al contar por intervalos fijos, un dato que cae justo en el límite se cuenta en el intervalo vecino: un minuto trae uno de menos y otro, uno de más, sin que se pierda nada |
 | EMS | Sistema de gestión de energía: decide cuánto aporta cada fuente en una microrred |
 | Enclavamiento | Condición que debe cumplirse para que una acción se permita |
 | Entorno | Una copia completa del sistema con un propósito: desarrollo, pruebas o producción |

@@ -51,11 +51,11 @@ flowchart TD
 | Gateway | ¿Está conectado y lee? | Su estado retenido (línea base, sección 3) y `docker compose logs gateway --since 30m` | `gw-norte` en `online`, sin avisos ni errores |
 | Broker | ¿Llegan los mensajes? | Línea base, sección 3 | 12 por minuto de MTR-01 y 30 de MTR-02 |
 | Ingesta | ¿La API los acepta? | `/api/metricas` dos veces, con un minuto de diferencia (línea base, sección 2) | `rechazos` vacío y `pendientes` cerca de 0 |
-| Base | ¿Entran filas? | Línea base, sección 4 | 84 por minuto de MTR-01 y 210 de MTR-02 |
+| Base | ¿Entran filas? | Línea base, sección 4 | 84 por minuto de MTR-01 y 210 de MTR-02; un minuto con 7 menos es un efecto de borde |
 | API | ¿Responde y está lista? | `/api/listo` (línea base, sección 2) | `listo` |
 | Pantalla | ¿El navegador recibe? | El dashboard, en DevTools: Network → WS → Messages | Sin medir todavía |
 
-**Ruido conocido.** Aunque todo esté bien, aparecen los 8 equipos sin datos (de MTR-03 a MTR-10) y los 11 eventos de cada arranque de Docker. El detalle está en la línea base, sección 6. No lo persigas, pero si cambia, ya no es ruido: otro equipo en silencio, o un error sin un arranque de por medio.
+**Ruido conocido.** Aunque todo esté bien, aparecen los 8 equipos sin datos (de MTR-03 a MTR-10) y los 11 eventos de cada arranque de Docker. El detalle está en la línea base, sección 6, que describe también el patrón distinto de la primera partida de una base nueva. No lo persigas, pero si cambia, ya no es ruido: otro equipo en silencio, o un error sin un arranque de por medio.
 
 ## El protocolo
 
@@ -71,8 +71,9 @@ El detalle de lo que hace el agente está en `AGENTS.md`, sección "Simulacros".
 
 **Antes de empezar**
 - Git Bash abierto en la raíz del repositorio, con el `.env` cargado: `set -a; source .env; set +a`.
-- `linea-base.md` a mano.
+- `linea-base.md` a mano, con la columna de tu equipo en su sección 7.
 - Dónde anotar horas: un papel o un archivo de texto. La ficha se arma al final con esas notas.
+- En un notebook, que no se suspenda mientras dure: con la pantalla apagada, Windows congela el laboratorio entero (línea base, sección 7).
 
 **Tiempo hasta el diagnóstico:** desde la hora del reporte hasta tu `resuelto:` con la causa correcta.
 
@@ -108,8 +109,9 @@ Si no existía un procedimiento para esa falla, se agrega a `docs/RUNBOOK.md`.
 
 | N.º | Fecha | Ficha | Tiempo hasta el diagnóstico | Pistas | ¿Te rendiste? | ¿Se perdieron datos? |
 |---|---|---|---|---|---|---|
+| 0 | 2026-11-26 | Sin ficha | Interrumpido: 2 h 22 min sin respuesta | 0 | No | No por la falla. Hubo huecos por la espera del notebook |
 
-Todavía no hay simulacros.
+El 0 no cuenta para la meta: se revirtió sin diagnóstico y su escenario quedó revelado (MySQL detenido). El detalle está en `PROGRESO.md`, 26-11.
 
 **La meta de la fase** (PLAN-2, Fase 15)
 - Cinco fichas con su cronología, y al menos una de un escenario donde se perdieron datos.
