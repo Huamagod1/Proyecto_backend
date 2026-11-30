@@ -40,8 +40,10 @@ Implementa la Fase N completa de PLAN.md siguiendo AGENTS.md: paso por paso y ej
 ## Prompt 4 · Retomar otro día
 
 ```text
-Lee PROGRESO.md y la fase actual de PLAN.md. Dime en tres líneas dónde quedé y cuál es el siguiente paso. Antes de seguir, hazme dos preguntas rápidas sobre lo último que hicimos.
+Lee PROGRESO.md y la fase en curso de PLAN-2.md. Dime en tres líneas dónde quedé y cuál es el siguiente paso. Antes de seguir, hazme dos preguntas rápidas sobre lo último que hicimos.
 ```
+
+En la Parte 1 se usaba con `PLAN.md`.
 
 ## Prompt 5 · Revisar los comentarios de un archivo
 
@@ -89,7 +91,7 @@ Para cada paso siguiente, `implementa`. Si tienes poco tiempo, usa el Prompt 3 c
 
 ## Prompt 9 · Simulacro
 
-Con la plataforma completa levantada (`docker compose --profile completo up -d`) y el dashboard abierto con tu sesión iniciada:
+Con la plataforma completa levantada, como en la línea base (`docker compose --profile completo --profile nodered up -d`), y el dashboard abierto con tu sesión iniciada. En un notebook, además, sin suspensión mientras dure (`docs/simulacros/README.md`, "Antes de empezar"):
 
 ```text
 simulacro
@@ -140,6 +142,33 @@ Revisa la documentación contra el código, sin editar nada:
 Dame una lista ordenada por importancia, con archivo y línea, y espera mi aprobación antes de corregir.
 ```
 
+## Prompt 15 · Estudiar el proyecto con teoría y práctica
+
+Para entender el proyecto antes de seguir con la fase: al retomar en otro equipo, o antes de un simulacro.
+
+```text
+Antes de seguir con la fase, quiero estudiar el proyecto con teoría y práctica.
+1. Ejecuta solo lecturas: git status, git log --oneline -3 y docker compose ps. Dime qué ves.
+2. Lee las tres últimas filas de PROGRESO.md, la sección 12 de docs/GUIA.md y docs/MAPA-DEL-CARGO.md. Dime en tres líneas dónde quedé.
+3. Guíame primero por el panorama: docs/README.md, las secciones 1 a 4 de docs/GUIA.md y las secciones 1 y 2 de docs/COMO-ABORDAR.md. Después seguimos la ruta de siete días de la GUIA, un día por sesión, con estudia <área>.
+4. Explícame como a alguien que no es del área: frases simples, una analogía y el laboratorio funcionando. Termina cada tema con 3 preguntas, una a la vez, esperando mi respuesta.
+No abras docs/simulacros/guion-del-agente.md. Después del paso 2, espera mi instrucción.
+```
+
+Después, un día de la ruta por sesión: lees lo del día y escribes su `estudia`. La sesión sigue el protocolo de `AGENTS.md` ("Sesiones de estudio") y, al final, propone tu nivel en `docs/MAPA-DEL-CARGO.md`.
+
+| Día | Primero lees | Después escribes |
+|---|---|---|
+| 1 | GUIA 1 a 4 y 6; apuntes 0 a 2 | `estudia MySQL y SQLite` |
+| 2 | GUIA 5.1 a 5.3 y 5.7; apuntes 3 y 4 | `estudia Node.js y Express` y `estudia JWT, roles y claves de API` |
+| 3 | GUIA 5.4, 5.5 y 5.8; apuntes 5 y 6 | `estudia MQTT` y, después, `estudia Calidad de datos` |
+| 4 | GUIA 5.6, 5.9 y 5.10; apuntes 7 y 8 | `estudia Modbus, RS485 y CAN (J1939)` |
+| 5 | GUIA 5.11 y 5.12; apuntes 9 y 10 | `estudia WebSocket` y `estudia Node-RED` |
+| 6 | GUIA 5.13 y 9; apuntes 11 y 12 | `estudia Docker y Linux` |
+| 7 | GUIA 5.14, 7, 8 y 10; apuntes 13 y 14 | `estudia Operación` y `estudia OT/TI y seguridad industrial` |
+
+`estudia Git y revisión de código` va cuando quieras. El área "Contrato con el front" se construye en la Fase 22.
+
 ---
 
 ## Palabras clave durante el trabajo
@@ -153,6 +182,7 @@ Dame una lista ordenada por importancia, con archivo y línea, y espera mi aprob
 | `define <término>` | Te lo explica en tres niveles y lo agrega al glosario si falta |
 | `pregúntame` | Te hace 3 preguntas de entrevista sobre lo último y evalúa tus respuestas |
 | `ejercicio` | Te da un ejercicio a mano de 10 a 20 minutos, sin la solución hasta que la pidas |
+| `estudia <área>` o `estudia` | Una sesión guiada de 20 a 30 minutos sobre un área de `docs/MAPA-DEL-CARGO.md`: la idea, su diagrama, verla funcionando, el código, tres preguntas y un ejercicio. Con `estudia` solo, propone el área de nivel más bajo |
 | `cierra la fase` | Escribe el apunte de la fase, actualiza tu avance, la documentación y el glosario, y propone el commit y el tag |
 | `caso` o `caso <tema>` | Te plantea una situación real para decidir en 2 minutos y evalúa tu criterio |
 | `simulacro` | Rompe algo del laboratorio sin decirte qué, y tú lo diagnosticas |

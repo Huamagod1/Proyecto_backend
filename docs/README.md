@@ -2,14 +2,27 @@
 
 Índice de toda la documentación de la plataforma de telemetría de motores: qué leer según lo que necesitas, qué documentos existen, cómo se escriben y cuándo se actualizan.
 
+## Si es tu primera vez, en este orden
+
+1. **`README.md` de la raíz** (10 min): qué es el sistema y cómo levantarlo.
+2. **`docs/GUIA.md`, secciones 1 a 4** (30 min): la idea, las piezas, el viaje de una lectura y dónde vive cada cosa. Al terminar, deberías poder contar en un minuto por dónde viaja un dato: equipo → gateway → broker → API → base → pantalla.
+3. **`docs/COMO-ABORDAR.md`, secciones 1 y 2** (20 min): cómo estudiar un proyecto de este tamaño sin ahogarte.
+4. **La ruta de siete días de `docs/GUIA.md`, sección 12** (1 a 2 h por día): un tema por día, con su apunte, su verificación y algo que romper a propósito. Cada día cierra con una sesión `estudia <área>` en el chat; la tabla está en `PROMPTS.md`, prompt 15.
+5. **`PLAN-2.md`, hasta "Avance"** (10 min): hacia dónde va la Parte 2.
+6. **`PROGRESO.md`** (2 min): dónde vas y qué sigue. Desde ahí, la fase en curso.
+
+Si una palabra no se entiende, búscala en los glosarios (`docs/GUIA.md`, sección 13, y `docs/OT-TI.md`, sección 9) o escribe `define <término>` en el chat.
+
 ## Empieza aquí, según lo que necesitas
 
 | Necesito… | Lee | Tiempo |
 |---|---|---|
 | Entender el proyecto desde cero | `docs/GUIA.md`, secciones 1 a 4 | 30 min |
+| Aprenderlo en orden, con práctica | La ruta de siete días de `docs/GUIA.md`, sección 12, con `estudia <área>` en el chat (tabla en `PROMPTS.md`, prompt 15) | 1 a 2 h por día |
 | Saber cómo leerlo y estudiarlo sin perderme | `docs/COMO-ABORDAR.md` | 25 min |
 | Decidir rápido en una situación nueva | `docs/CRITERIO.md`, la tarjeta de bolsillo | 5 min |
 | Atender una alerta o una falla | `docs/RUNBOOK.md` | En el momento |
+| Practicar el diagnóstico de fallas | `docs/simulacros/README.md` y `docs/simulacros/linea-base.md`; en el chat, `simulacro` | 15 min |
 | Saber qué hacer y qué no en OT/TI | `docs/OT-TI.md` | 40 min |
 | Entender por qué algo se hizo así | `docs/decisiones.md` | 15 min |
 | Buscar un término | El glosario de `docs/GUIA.md` (sección 13) para la Parte 1, y el de `docs/OT-TI.md` (sección 9) para la Parte 2 y OT | 1 min |
@@ -19,6 +32,8 @@
 | Repasar una fase | `docs/apuntes/fase-NN.md` | 10 min |
 | Repasar con dibujos, una idea por diagrama | `docs/ATLAS-VISUAL.md` | 15 min |
 | Ver en qué voy | `PROGRESO.md` | 2 min |
+| Estudiar un área del cargo, con teoría y práctica | `docs/MAPA-DEL-CARGO.md`; en el chat, `estudia <área>` | 20 a 30 min por sesión |
+| Saber qué pedirle al agente | `PROMPTS.md` y las palabras clave de `AGENTS.md` | 5 min |
 
 ## Los cuatro tipos de documento
 
