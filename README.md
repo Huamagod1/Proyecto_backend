@@ -34,6 +34,8 @@ Node-RED (Modbus en bloques) ─────────────────
 
 - Windows 11 con Git Bash (o Linux) y Node 26 LTS o superior.
 - Docker Desktop con Docker Compose v2.
+- En Git Bash, `export MSYS_NO_PATHCONV=1` en tu `~/.bashrc`. Sin eso, Git Bash convierte rutas como `/data`
+  en rutas de Windows al pasárselas a `docker` (lo explica `src/scripts/claves-mqtt.sh`).
 
 ## Levantarlo todo en contenedores
 
@@ -41,8 +43,13 @@ Node-RED (Modbus en bloques) ─────────────────
 cp .env.example .env                                # pon tus claves (openssl rand -hex 16)
 docker compose --profile completo up -d --build     # MySQL, Mosquitto, API, gateway y simulador
 bash src/scripts/claves-mqtt.sh                     # usuarios del broker desde .env (la primera vez)
+docker compose restart api gateway                  # la primera vez: ver la nota de abajo
 npm install && npm run sembrar                      # usuarios de la API (la primera vez)
 ```
+
+La primera vez, el broker arranca sin `mosquitto/passwd` hasta que corre `claves-mqtt.sh`, y puede
+rechazar a la API o al gateway. Tras un rechazo no reintentan solos: por eso el `restart`
+(`docs/RUNBOOK.md`, procedimiento 5).
 
 Dashboard en http://localhost:3000: inicia sesión, por ejemplo, con `ing-norte` y la clave
 `CLAVE_ING_NORTE` de tu `.env`. Cada usuario ve solo los motores de su sitio.
