@@ -18,6 +18,7 @@ Si una palabra no se entiende, búscala en los glosarios (`docs/GUIA.md`, secci�
 | Necesito… | Lee | Tiempo |
 |---|---|---|
 | Entender el proyecto desde cero | `docs/GUIA.md`, secciones 1 a 4 | 30 min |
+| Tener las nociones de todo, con las manos | `talleres/00-recorrido-esencial/README.md` | 90 min |
 | Aprenderlo en orden, con práctica | La ruta de siete días de `docs/GUIA.md`, sección 12, con `estudia <área>` en el chat (tabla en `PROMPTS.md`, prompt 15) | 1 a 2 h por día |
 | Saber cómo leerlo y estudiarlo sin perderme | `docs/COMO-ABORDAR.md` | 25 min |
 | Decidir rápido en una situación nueva | `docs/CRITERIO.md`, la tarjeta de bolsillo | 5 min |
@@ -62,6 +63,7 @@ La columna **Estado** dice si el documento ya existe o en qué fase nace. Lo pen
 | `docs/OT-TI.md` | Entender | ¿Qué hacer y qué no en un ambiente industrial? | Parte 2 | existe |
 | `docs/ATLAS-VISUAL.md` | Entender | ¿Cómo se ve cada idea del proyecto, en un dibujo? | Parte 2 | existe |
 | `docs/decisiones.md` | Entender | ¿Por qué se hizo así? | Parte 1 | existe |
+| `docs/disenos/` | Entender | ¿Cómo se diseñó una pieza nueva, y por qué así? | Parte 2 | existe: talleres prácticos (2026-11-30) |
 | `docs/RUNBOOK.md` | Resolver | ¿Qué hago cuando algo falla? | Parte 1 | existe |
 | `docs/topicos.md`, `docs/j1939.md` y `docs/rs485.md` | Consultar | ¿Cómo son los mensajes y los protocolos? | Parte 1 | existe |
 | `docs/rendimiento.md` | Consultar | ¿Cuánto tardan las consultas, antes y después? | Parte 1 | existe |
@@ -69,6 +71,7 @@ La columna **Estado** dice si el documento ya existe o en qué fase nace. Lo pen
 | `docs/apuntes/fase-NN.md` | Aprender | ¿Qué aprendí en cada fase? | Parte 1 | existe (fases 0 a 14) |
 | `docs/simulacros/linea-base.md` | Consultar | ¿Cómo se ve el sistema sano? | Fase 15 | existe |
 | `docs/simulacros/` | Resolver | ¿Qué fallas practiqué, y cómo las encontré? | Fase 15 | existe: README, línea base y guion del agente; las fichas, desde el primer simulacro |
+| `talleres/` | Aprender | ¿Puedo hacerlo yo, con las manos? | Parte 2 | existe: 00, el recorrido esencial; los demás, según su diseño |
 | `docs/casos.md` | Consultar | ¿Qué decidí en cada `caso`, y qué aprendí? | Parte 2 | pendiente · primer `caso` |
 | `docs/catalogo.md` | Consultar | ¿Qué variables existen, con qué unidad y qué rangos? | Fase 17 | pendiente · Fase 17 |
 | `docs/calidad.md` | Entender | ¿Qué se marca, qué se aparta y quién lo revisa? | Fase 19 | pendiente · Fase 19 |
@@ -103,6 +106,7 @@ La columna **Estado** dice si el documento ya existe o en qué fase nace. Lo pen
 | Terminas un `caso` | Una línea en `docs/casos.md` |
 | Pones en servicio un sitio | Su acta en `docs/actas/` |
 | Aparece un término nuevo | El glosario de `docs/OT-TI.md` |
+| Cambias algo que usa un taller: un comando, una ruta o el esquema | Ese taller, en `talleres/` |
 | Cambia la arquitectura | Los diagramas de `docs/GUIA.md` y de `docs/COMO-ABORDAR.md`, y la tabla de la sección 1 de `docs/ATLAS-VISUAL.md` si nace un diagrama |
 | Cierras una fase | Su apunte, `PROGRESO.md` y este índice si nació un documento. En la Parte 2, también su entrada en `docs/ATLAS-VISUAL.md` |
 
