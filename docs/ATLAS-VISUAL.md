@@ -33,6 +33,8 @@ Las ideas del proyecto, una por dibujo. Cada diagrama trae cómo leerlo, la idea
 | La seguridad por capas | Flujo | `docs/GUIA.md`, sección 7 |
 | Por qué no se pierden datos | Flujo | `docs/GUIA.md`, sección 8 |
 | El detector de silencio | Estados | `docs/GUIA.md`, sección 10 |
+| Las ocho paradas del recorrido esencial | Flujo | `talleres/00-recorrido-esencial/README.md`, al comienzo |
+| Cómo funciona un taller: etapa, verificador y evidencia | Flujo, con su antes y después | `docs/disenos/2026-11-30-talleres.md`, secciones AS-IS, TO-BE y Arquitectura |
 
 ---
 

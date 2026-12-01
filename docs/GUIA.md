@@ -273,6 +273,7 @@ Proyecto_backend/
 ├── public/                   dashboard: index.html, app.js, estilos.css (sin frameworks)
 ├── sql/                      esquema que se crea solo al iniciar MySQL (001 a 005)
 ├── practica/                 consultas y mediciones para estudiar
+├── talleres/                 práctica con las manos, con su índice; 00 es el recorrido esencial
 ├── test/                     68 pruebas automáticas (node:test + supertest)
 ├── mosquitto/                mosquitto.conf y acl (passwd se genera y no se sube)
 ├── flows/                    flujo de Node-RED y su nodo function
@@ -283,12 +284,15 @@ Proyecto_backend/
 │   ├── COMO-ABORDAR.md       cómo leer y estudiar el proyecto: niveles de zoom y cinco mapas
 │   ├── CRITERIO.md           cómo decidir rápido: principios, tablas y casos
 │   ├── OT-TI.md              qué hacer y qué no en OT/TI, el grupo electrógeno y el glosario
+│   ├── ATLAS-VISUAL.md       cada idea del proyecto en un diagrama
+│   ├── MAPA-DEL-CARGO.md     qué pide el cargo, dónde está en el repositorio y cuánto lo dominas
 │   ├── decisiones.md         por qué se hizo así cada cosa importante
 │   ├── RUNBOOK.md            qué hacer cuando algo falla
 │   ├── rendimiento.md        cuánto tardan las consultas, antes y después de optimizar
 │   ├── topicos.md · j1939.md · rs485.md   referencia de MQTT y de los protocolos de terreno
 │   ├── apuntes/              un apunte por fase (fase-00 a fase-14)
-│   └── simulacros/           guion del agente para los simulacros (trae las respuestas: no lo abras)
+│   ├── disenos/              diseños de piezas nuevas, con sus alternativas (los talleres)
+│   └── simulacros/           reglas, línea base y guion del agente (no abras el guion)
 ├── Dockerfile · docker-compose.yml · package.json · .env.example
 ├── README.md · PROGRESO.md   cómo levantar el sistema, y en qué vas
 ├── PLAN.md · PLAN-2.md       el plan: Parte 1 (fases 0 a 14) y Parte 2 (fases 15 a 30)

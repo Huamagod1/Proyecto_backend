@@ -169,6 +169,21 @@ Después, un día de la ruta por sesión: lees lo del día y escribes su `estudi
 
 `estudia Git y revisión de código` va cuando quieras. El área "Contrato con el front" se construye en la Fase 22.
 
+## Prompt 16 · Recorrido esencial guiado
+
+Para tener las nociones de todo el sistema en unos 90 minutos, haciendo. Antes, levanta el laboratorio con los perfiles `completo` y `nodered`, y abre una terminal de Git Bash en la carpeta del proyecto: ahí ejecutas tú.
+
+```text
+Guíame por talleres/00-recorrido-esencial/README.md, una parada a la vez.
+1. Ejecuta solo lecturas: git status y docker compose ps. Si un servicio no está arriba o hay cambios en talleres/, dímelo y no sigas.
+2. En cada parada, explícame la idea en tres líneas con una analogía de planta, dime qué comando corro yo en mi terminal y qué mirar en la salida. Espera a que te pegue lo que vi y corrígeme.
+3. Cierra cada parada con su pregunta del README, y no me des la respuesta hasta que conteste.
+4. En los TODO, dame pistas y no la solución, salvo que escriba me rindo.
+Si te digo que tengo poco tiempo, haz solo las paradas 1, 3, 5 y 6. Nunca muestres una clave ni el token. No abras docs/simulacros/guion-del-agente.md.
+```
+
+Las paradas 6 y 7 van seguidas, porque el token vence a los 15 minutos. Al final, `git restore talleres/00-recorrido-esencial/` deja los scripts como estaban. El índice de los talleres está en `talleres/README.md`.
+
 ---
 
 ## Palabras clave durante el trabajo

@@ -380,6 +380,7 @@ Esto es orientación técnica, no asesoría legal: el alcance de cada ley en la 
 
 | Término | Definición |
 |---|---|
+| 401 y 403 | Dos respuestas de la API. 401: no sabe quién eres (falta el token, está alterado o venció). 403: sabe quién eres, pero tu rol no alcanza |
 | Acta de puesta en servicio | Documento con las pruebas, los resultados y las firmas de la entrada en operación de un sitio. Es su línea base |
 | Alarma (aviso, disparo, parada) | Condición anormal del equipo. El aviso no detiene nada; el disparo abre el interruptor; la parada detiene el motor |
 | Alarma intermitente | La que se activa y se normaliza muchas veces en poco tiempo |
@@ -408,7 +409,9 @@ Esto es orientación técnica, no asesoría legal: el alcance de cada ley en la 
 | Código de razón (MQTT) | El número con que el broker responde a un CONNECT: 0 acepta y 5 rechaza (*Not authorized*, en MQTT 3.1.1; en MQTT 5 es el 135). Tras un rechazo, mqtt.js deja de reintentar, salvo con `reconnectOnConnackError` |
 | Coherencia cruzada | Que las variables de un mismo instante cumplan entre sí las leyes de la física |
 | Comando y consigna | El comando pide una acción; la consigna fija un valor objetivo |
+| Commit y rama | Un commit guarda un cambio con su mensaje. Una rama es una línea de trabajo aparte; aquí, una por fase, como `fase-15-simulacros` |
 | Compatibilidad hacia atrás | Lo nuevo sigue funcionando con la versión anterior de quien lo usa |
+| Condición de carrera | Un resultado que depende de quién termina primero. Aquí, la API arranca antes de que MySQL acepte conexiones y falla al guardar |
 | Conducto | El único camino permitido entre dos zonas de red |
 | Conexión saliente | La que inicia el sitio hacia afuera; el sitio no acepta conexiones entrantes |
 | Consumo específico | Litros de combustible por kWh generado |
@@ -422,28 +425,35 @@ Esto es orientación técnica, no asesoría legal: el alcance de cada ley en la 
 | Cuatro ojos | Una persona pide y otra aprueba |
 | Dato crudo | Lo que midió el equipo, tal como llegó |
 | DDL en línea | Cambio de esquema que no bloquea la tabla mientras se aplica |
+| `depends_on` (Compose) | El orden de arranque entre servicios. Con `condition: service_healthy`, uno espera el healthcheck del otro. Rige en `docker compose up`, no cuando Docker Desktop reinicia los contenedores |
+| Deploy (Node-RED) | Aplicar un flujo editado: desde ese momento corre de verdad, con todos sus efectos |
 | Deriva | Dos bases o servidores que deberían ser iguales y no lo son |
 | Desfase de reloj | Diferencia entre la hora de un equipo y la hora real |
 | Diario local | Archivo donde la API guarda cada mensaje antes de confirmarlo, para no perderlo si se cae |
 | Diátaxis | Marco que separa la documentación en cuatro tipos: aprender, resolver, consultar y entender |
 | DM1, SPN y FMI | En J1939: el mensaje de fallas activas; la variable afectada; el modo de falla |
 | DMZ industrial | Zona intermedia entre la planta y el resto. Los dos lados llegan a ella y ninguno la atraviesa |
+| ECONNREFUSED | Conexión rechazada: nadie escucha en ese puerto, o todavía no. En el 3306, MySQL no está aceptando conexiones |
 | ECU | Unidad de control electrónico del motor |
 | Efecto de borde | Al contar por intervalos fijos, un dato que cae justo en el límite se cuenta en el intervalo vecino: un minuto trae uno de menos y otro, uno de más, sin que se pierda nada |
 | EMS | Sistema de gestión de energía: decide cuánto aporta cada fuente en una microrred |
 | Enclavamiento | Condición que debe cumplirse para que una acción se permita |
+| Endpoint | Una dirección de la API con su método, como `GET /api/motores` |
 | Entorno | Una copia completa del sistema con un propósito: desarrollo, pruebas o producción |
+| Escala (de un registro) | El factor que convierte el número crudo de un registro en una magnitud con unidad: 852 décimas de grado son 85,2 °C |
 | Expandir y contraer | Cambiar en dos tiempos: primero se agrega lo nuevo y después se quita lo viejo |
 | Factor de carga | Energía generada sobre la que se habría generado a potencia nominal en las mismas horas |
 | Factor de potencia | Potencia activa sobre aparente. Indica cuánto de la corriente hace trabajo útil |
 | Fallo seguro | Ante la duda o la pérdida de comunicación, quedar en el estado menos peligroso |
 | FAT y SAT | Prueba en fábrica, con señales simuladas, y prueba en sitio, con el equipo real |
+| Función pura | Con las mismas entradas da siempre el mismo resultado, y no toca nada externo: ni el reloj ni la base. `evaluarLectura` es una, y por eso se prueba sin levantar nada |
 | Gobernador | Regulador de velocidad del motor |
 | Informe por excepción | Publicar un valor solo cuando cambió más que la banda muerta |
 | Isla y paralelo | En isla, el grupo alimenta solo a su carga; en paralelo, comparte con la red u otros grupos |
 | Latido | Publicación periódica aunque nada cambie, para distinguir "sin cambios" de "sin comunicación" |
 | Línea base | Cómo se ve el sistema sano, o el esquema desde el que se cuentan las migraciones |
 | Linaje | Poder decir de dónde salió cada número y qué se le hizo |
+| Log estructurado | Un log en el que cada línea es un JSON con campos fijos, como la hora, el nivel y el evento. Se filtra con `jq` o `grep` |
 | LOTO (bloqueo y etiquetado) | Procedimiento que impide energizar un equipo mientras alguien lo interviene |
 | Medición y evento | La medición es un valor en un instante; el evento, un hecho con inicio y fin |
 | Microrred | Fuentes y cargas que operan juntas, conectadas a la red o aisladas |
@@ -454,6 +464,7 @@ Esto es orientación técnica, no asesoría legal: el alcance de cada ley en la 
 | MTTD y MTTR | Tiempo medio hasta detectar una falla y hasta recuperarse |
 | Número de secuencia | Contador por equipo que crece con cada mensaje. Delata pérdidas y duplicados |
 | OpenAPI | Formato estándar para describir una API HTTP |
+| Orden de palabras (ABCD y CDAB) | Cómo se reparten los dos registros de un float32. En ABCD, el primero trae la palabra alta; en CDAB (*word swap*), la baja. Con el orden equivocado, el número sale absurdo |
 | OT y TI | Tecnología de operación (procesos físicos) y de la información (datos) |
 | Paginación por cursor | Pedir "los siguientes después de este" en vez de "la página N" |
 | Paridad de entornos | Que pruebas se parezca a producción en versiones, permisos y configuración |
@@ -461,14 +472,17 @@ Esto es orientación técnica, no asesoría legal: el alcance de cada ley en la 
 | Perfil de equipo | La descripción, como datos, de cómo leer un modelo de controlador |
 | Persistencia del broker | Mosquitto guarda en disco sus sesiones y mensajes al apagarse en orden y cada `autosave_interval` (30 minutos por defecto). Una caída abrupta pierde lo posterior. La señal SIGUSR1 fuerza un guardado |
 | Pico aislado | Una muestra que se aleja de sus dos vecinas más rápido de lo físicamente posible |
+| Polling (sondeo) | Preguntar a un equipo cada cierto tiempo, cambie o no el valor. El gateway lee el simulador por Modbus cada 5 s. Lo opuesto es el informe por excepción |
 | Postmortem sin culpables | Análisis escrito de un incidente que busca qué lo permitió, no quién lo causó |
 | Potencia activa, reactiva y aparente | kW: hace trabajo útil. kVAr: va y vuelve entre la fuente y las cargas inductivas o capacitivas. kVA: la combinación de las dos, que dimensiona al alternador |
 | Potencia inversa | El generador absorbe potencia y trabaja como motor; es una protección en paralelo |
 | *Premortem* | Antes de un cambio grande, imaginar que salió mal y anotar por qué, para prevenirlo |
 | Presupuesto de error | Cuánto puedes fallar en un período sin incumplir el objetivo |
 | Prueba punto a punto | Comparar cada señal, una por una, entre el equipo y la plataforma |
+| PUBACK | El acuse con que el broker confirma un mensaje QoS 1. El gateway borra un mensaje de su buffer recién cuando lo recibe |
 | Puertas de una vía y de dos vías | Decisiones irreversibles y reversibles. Las primeras se toman despacio y con respaldo; las segundas, rápido |
 | Puesta en servicio | Pruebas que demuestran que lo instalado funciona como se diseñó |
+| Pull request (PR) | El pedido de revisión de una rama antes de unirla (*merge*) a `main`. En un equipo, ahí corren las pruebas y otra persona lee el cambio |
 | Punto | Entrada de un perfil: una variable con su dirección, tipo y escala |
 | Radio de impacto | A cuántos sitios, equipos o usuarios afecta una falla |
 | Rango físico y de operación | Fuera del físico, el valor es imposible; fuera del de operación, es posible pero anormal |
@@ -479,14 +493,17 @@ Esto es orientación técnica, no asesoría legal: el alcance de cada ley en la 
 | Renovación de sesión | Un token de vida larga, revocable, que solo sirve para pedir tokens de acceso nuevos |
 | Retención | Cuánto tiempo se conserva cada nivel de detalle |
 | Retroceso exponencial | Tras cada fallo, esperar el doble antes de reintentar, hasta un tope |
+| Revert y reset | `git revert` deshace un commit con un commit nuevo y no reescribe la historia; `git reset` mueve la rama hacia atrás y la reescribe. En una rama compartida, solo `revert` |
 | Revocación | Anular una credencial o un certificado antes de que venza |
 | Rodilla de la curva | El punto donde, al subir la carga, el retraso se dispara |
 | RPO y RTO | Cuántos datos puedes perder, medido en tiempo, y cuánto puedes tardar en volver |
+| Runbook | El procedimiento escrito para cada falla: el síntoma, qué revisar y qué hacer. Aquí, `docs/RUNBOOK.md` |
 | SIGTERM y SIGKILL | Señales para detener un proceso. SIGTERM le pide terminar en orden (`docker compose stop` o `restart`); SIGKILL lo mata sin aviso (`docker compose kill`) |
 | Sincronización | Igualar voltaje, frecuencia y fase antes de conectar un grupo en paralelo |
 | SLI y SLO | El indicador que mides y el objetivo que te comprometes a cumplir |
 | Sonda de caja negra | Prueba que usa el sistema desde fuera, como un cliente |
 | TLS mutuo | El cliente valida al servidor y el servidor exige un certificado al cliente |
+| Upgrade (WebSocket) | La petición HTTP que pide pasar a WebSocket. La API verifica el token en ese momento, antes de aceptar la conexión |
 | Valor pegado | Señal que repite exactamente el mismo valor mientras el equipo funciona |
 | Ventana de mantenimiento | Horario acordado con la operación para hacer un cambio |
 | Versión semántica | mayor.menor.parche; el número mayor sube cuando se rompe la compatibilidad |

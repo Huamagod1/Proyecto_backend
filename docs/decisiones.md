@@ -57,3 +57,10 @@ conviene saber contar en una entrevista.
 
 - Hoy cada dashboard recibe lo que escribe **su** instancia de la API. Con dos instancias detrás de un balanceador, un cliente conectado a la instancia A no vería lo que ingiere la B.
 - La solución es un bus compartido entre instancias: el propio MQTT (cada instancia publica lo que confirmó en un tópico interno y todas lo reenvían a sus clientes) o Redis Pub/Sub.
+
+## 2026-11-30 · La práctica se hace en talleres sobre este sistema, y la aprueba un verificador
+- **Contexto:** el estudio era casi todo lectura. Una sesión `estudia` deja unos 10 minutos de práctica, los 28 ejercicios a mano de `PLAN.md` no tienen verificador ni registro, y el nivel de `docs/MAPA-DEL-CARGO.md` salía de la impresión. Restricción: la práctica no puede escribir en la base `telemetria`, cambiar el broker vivo ni mostrar una clave.
+- **Decisión:** una carpeta `talleres/`, con un taller por área del cargo y tres etapas: completar, construir y operar. Un verificador con `node:test` aprueba cada etapa; el agente revisa y da pistas, pero no aprueba. Las etapas que escriben usan una base y un broker de práctica. Primero va el taller 00, un recorrido guiado por todas las áreas; después, el 01 (MySQL y SQLite) como V0.
+- **Alternativas:** solo cambiar el proceso, cerrando cada `estudia` con `ejercicio`: no deja verificador ni registro. Plataformas externas de ejercicios: cubren lo genérico, pero no conocen este sistema (Modbus, la ACL, el esquema). Una plataforma propia con interfaz y base de progreso: reconstruir algo que ya existe.
+- **Consecuencias:** se gana evidencia práctica por área, sobre lo que pide el cargo. Se paga escribir y mantener cada taller y su verificador, y una fase de la Parte 2 puede romper uno. Pendiente: que el V0 mida si una etapa cabe en 20 a 40 minutos.
+- **Estado:** vigente. El diseño completo está en `docs/disenos/2026-11-30-talleres.md`, y el índice en `talleres/README.md`.
