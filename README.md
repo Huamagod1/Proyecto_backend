@@ -17,7 +17,8 @@ Node-RED (Modbus en bloques) ─────────────────
 ## Documentación
 
 **Si es tu primera vez,** sigue el orden de [docs/README.md](docs/README.md), sección "Si es tu primera vez".
-Para buscar algo puntual, usa esta tabla:
+**Para verlo todo funcionando en 90 minutos, con las manos,** haz el
+[recorrido esencial](talleres/00-recorrido-esencial/README.md). Para buscar algo puntual, usa esta tabla:
 
 | Documento | Tipo | Responde a | Lectura |
 |---|---|---|---|
@@ -32,7 +33,7 @@ Para buscar algo puntual, usa esta tabla:
 
 - **Plan y avance:** [PLAN.md](PLAN.md) (Parte 1, fases 0 a 14) · [PROGRESO.md](PROGRESO.md) · apuntes por fase en [docs/apuntes/](docs/apuntes/) · decisiones de diseño en [docs/decisiones.md](docs/decisiones.md)
 - **Operar y consultar:** [docs/RUNBOOK.md](docs/RUNBOOK.md) · tópicos MQTT en [docs/topicos.md](docs/topicos.md) · [docs/j1939.md](docs/j1939.md) · [docs/rs485.md](docs/rs485.md) · rendimiento medido en [docs/rendimiento.md](docs/rendimiento.md)
-- **Practicar y trabajar con el agente:** simulacros y línea base en [docs/simulacros/](docs/simulacros/README.md) · reglas y palabras clave en [AGENTS.md](AGENTS.md) · prompts listos en [PROMPTS.md](PROMPTS.md)
+- **Practicar y trabajar con el agente:** talleres con las manos en [talleres/](talleres/README.md) · simulacros y línea base en [docs/simulacros/](docs/simulacros/README.md) · reglas y palabras clave en [AGENTS.md](AGENTS.md) · prompts listos en [PROMPTS.md](PROMPTS.md)
 
 ## Requisitos
 
@@ -112,5 +113,6 @@ están en [docs/apuntes/fase-13.md](docs/apuntes/fase-13.md).
 Parte 1 (fases 0 a 14) construida: `v1.0.0`. La Fase 13 tiene los archivos listos y verificados en
 contenedores; falta ejecutar el despliegue en un Ubuntu 24.04 (WSL 2 o EC2).
 
-Parte 2 en curso, al 2026-11-30: Fase 15, simulacros, en la rama `fase-15-simulacros`. El avance y lo
-que sigue están en [PROGRESO.md](PROGRESO.md).
+Parte 2 en curso, al 2026-11-30: Fase 15, simulacros, en la rama `fase-15-simulacros`. Aparte, en la
+rama `talleres`, el diseño de los talleres prácticos y el taller 00. El avance y lo que sigue están en
+[PROGRESO.md](PROGRESO.md).

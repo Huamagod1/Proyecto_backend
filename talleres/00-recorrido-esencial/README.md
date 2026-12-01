@@ -6,7 +6,7 @@ Es la ronda de un operador nuevo en la planta: recorre la línea de punta a punt
 
 **Si tienes 45 minutos,** haz las paradas 1, 3, 5 y 6: Docker, MQTT, MySQL y la API.
 
-Es el taller 00 del diseño de talleres (`docs/disenos/2026-11-30-talleres.md`). A diferencia de los demás, es guiado de punta a punta: da las nociones, no evidencia de nivel.
+Es el taller 00: el índice de todos está en `talleres/README.md`, y su diseño, en `docs/disenos/2026-11-30-talleres.md`. A diferencia de los demás, es guiado de punta a punta: da las nociones, no evidencia de nivel. **Con el agente,** pega el prompt 16 de `PROMPTS.md` y te guía parada por parada.
 
 ```mermaid
 flowchart LR
@@ -24,14 +24,14 @@ flowchart LR
 
 ## Antes de empezar (5 min)
 
-1. **Una terminal de Git Bash en la carpeta del proyecto.** Desde el panel Terminal de la app, que es PowerShell, se abre con `& "C:\Program Files\Git\bin\bash.exe"`. Haz todo el recorrido en esa misma terminal, porque las variables viven en ella.
-2. **El laboratorio arriba,** con los perfiles `completo` y `nodered`. Lo compruebas en la parada 1.
+1. **Una terminal Bash en la carpeta del proyecto.** En Windows, Git Bash; desde una terminal de PowerShell se abre con `& "C:\Program Files\Git\bin\bash.exe"`. En Linux, cualquier terminal. Haz todo el recorrido en esa misma terminal, porque las variables viven en ella.
+2. **El laboratorio arriba,** con los perfiles `completo` y `nodered`. Lo compruebas en la parada 1. Si nunca lo levantaste, sigue el README de la raíz: "Levantarlo todo en contenedores" y, para Node-RED, "Desarrollar pieza por pieza".
 3. **Las claves cargadas, sin mostrarlas:**
    ```bash
    set -a; source .env; set +a   # set -a exporta cada variable que se define; set +a lo apaga
    ```
    SEGURIDAD: nunca hagas `echo` de una clave ni del token. El repositorio es público y la terminal se comparte.
-4. **Los scripts commiteados.** Si `git status` muestra esta carpeta como nueva, commitéala antes de tocar los `TODO`. Así, al final, `git restore` la deja como estaba para repetir el recorrido.
+4. **El repositorio limpio.** `git status` no debe mostrar cambios en esta carpeta. Así, al final, `git restore` deja los scripts como estaban, para repetir el recorrido.
 
 ---
 
@@ -266,7 +266,7 @@ git log --oneline --graph -5                 # la historia reciente
 
 ---
 
-## Tarjeta para mañana
+## Tarjeta para el primer día
 
 **El sistema en una frase.** El gateway lee los equipos por Modbus cada 5 segundos, guarda cada mensaje en SQLite y lo publica por MQTT. La API lo valida, lo guarda en MySQL sin duplicados y lo empuja en vivo por WebSocket. Docker lo corre todo, y las métricas, los logs y las alertas cuentan qué pasa.
 
@@ -297,6 +297,7 @@ git log --oneline --graph -5                 # la historia reciente
 | 401 en la parada 7, o después de un rato | El token venció a los 15 minutos: repite el login de la parada 6 |
 | Un servicio caído en `docker compose ps` | `docker compose --profile completo --profile nodered up -d` y espera el `healthy` |
 | `No pude conectar al simulador` | El simulador está en el perfil `completo`: revisa que esté arriba |
+| MTR-02 no aparece en la parada 5, o no llega 30 veces por minuto | Revisa `GATEWAY_EQUIPOS` en tu `.env`. Con Node-RED arriba, `1:MTR-01`, y MTR-02 llega cada 2 s; sin Node-RED, `1:MTR-01,2:MTR-02`, y llega cada 5 s. Después de cambiarlo, `docker compose --profile completo up -d gateway` |
 
 ---
 
@@ -312,4 +313,4 @@ git log --oneline --graph -5                 # la historia reciente
 8. **Nadie.** El detector de silencio vive dentro de la API: si ella cae, cae con él. Lo resuelve la Fase 23 con una alerta desde fuera (`ApiCaida`). Ver `docs/COMO-ABORDAR.md`, sección 2.4.
 9. **Para que otra persona revise antes de que el cambio llegue a producción,** para que las pruebas corran sobre el cambio aislado y para poder deshacerlo sin afectar a nadie.
 
-**El error de la parada 8.** Ocurre unos 30 milisegundos después de cada `api_iniciada`, y el error es `ECONNREFUSED` al puerto 3306: la API arrancó e intentó guardar un mensaje cuando MySQL todavía no aceptaba conexiones. Pasa cuando Docker Desktop levanta todos los contenedores a la vez, sin esperar a que MySQL esté sano. Si ese mensaje se perdió o el broker lo volvió a entregar es justo la duda abierta de la Fase 6: confirmar el QoS 1 recién después de escribir en la base. Es un buen ejemplo de diagnóstico: primero el patrón (cuándo se repite), después la evidencia (el error exacto) y al final la pregunta por los datos.
+**El error de la parada 8.** Ocurre unos 30 milisegundos después de cada `api_iniciada`, y el error es `ECONNREFUSED` al puerto 3306: la API arrancó e intentó guardar un mensaje cuando MySQL todavía no aceptaba conexiones. Pasa cuando Docker Desktop levanta todos los contenedores a la vez, sin esperar a que MySQL esté sano. Es una condición de carrera al arrancar: el resultado depende de quién termina primero. El `depends_on` de `docker-compose.yml` hace esperar a la API, pero rige con `docker compose up`, no cuando Docker Desktop reinicia los contenedores al abrirse. Si ese mensaje se perdió o el broker lo volvió a entregar es justo la duda abierta de la Fase 6: confirmar el QoS 1 recién después de escribir en la base. La resuelve la Fase 26, con un diario local. Es un buen ejemplo de diagnóstico: primero el patrón (cuándo se repite), después la evidencia (el error exacto) y al final la pregunta por los datos.

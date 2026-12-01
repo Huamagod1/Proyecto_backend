@@ -11,6 +11,8 @@
 5. **`PLAN-2.md`, hasta "Avance"** (10 min): hacia dónde va la Parte 2.
 6. **`PROGRESO.md`** (2 min): dónde vas y qué sigue. Desde ahí, la fase en curso.
 
+**Si tienes una sola tarde,** haz los pasos 1 y 2 y después el recorrido esencial (`talleres/00-recorrido-esencial/README.md`, 90 min, con el laboratorio arriba): ves funcionando lo que acabas de leer.
+
 Si una palabra no se entiende, búscala en los glosarios (`docs/GUIA.md`, sección 13, y `docs/OT-TI.md`, sección 9) o escribe `define <término>` en el chat.
 
 ## Empieza aquí, según lo que necesitas
@@ -18,7 +20,7 @@ Si una palabra no se entiende, búscala en los glosarios (`docs/GUIA.md`, secci�
 | Necesito… | Lee | Tiempo |
 |---|---|---|
 | Entender el proyecto desde cero | `docs/GUIA.md`, secciones 1 a 4 | 30 min |
-| Tener las nociones de todo, con las manos | `talleres/00-recorrido-esencial/README.md` | 90 min |
+| Tener las nociones de todo, con las manos | `talleres/00-recorrido-esencial/README.md`; con el agente, `PROMPTS.md`, prompt 16 | 90 min |
 | Aprenderlo en orden, con práctica | La ruta de siete días de `docs/GUIA.md`, sección 12, con `estudia <área>` en el chat (tabla en `PROMPTS.md`, prompt 15) | 1 a 2 h por día |
 | Saber cómo leerlo y estudiarlo sin perderme | `docs/COMO-ABORDAR.md` | 25 min |
 | Decidir rápido en una situación nueva | `docs/CRITERIO.md`, la tarjeta de bolsillo | 5 min |
@@ -71,7 +73,7 @@ La columna **Estado** dice si el documento ya existe o en qué fase nace. Lo pen
 | `docs/apuntes/fase-NN.md` | Aprender | ¿Qué aprendí en cada fase? | Parte 1 | existe (fases 0 a 14) |
 | `docs/simulacros/linea-base.md` | Consultar | ¿Cómo se ve el sistema sano? | Fase 15 | existe |
 | `docs/simulacros/` | Resolver | ¿Qué fallas practiqué, y cómo las encontré? | Fase 15 | existe: README, línea base y guion del agente; las fichas, desde el primer simulacro |
-| `talleres/` | Aprender | ¿Puedo hacerlo yo, con las manos? | Parte 2 | existe: 00, el recorrido esencial; los demás, según su diseño |
+| `talleres/` | Aprender | ¿Puedo hacerlo yo, con las manos? | Parte 2 | existe: el índice (`talleres/README.md`) y el 00, el recorrido esencial; los demás, según su diseño |
 | `docs/casos.md` | Consultar | ¿Qué decidí en cada `caso`, y qué aprendí? | Parte 2 | pendiente · primer `caso` |
 | `docs/catalogo.md` | Consultar | ¿Qué variables existen, con qué unidad y qué rangos? | Fase 17 | pendiente · Fase 17 |
 | `docs/calidad.md` | Entender | ¿Qué se marca, qué se aparta y quién lo revisa? | Fase 19 | pendiente · Fase 19 |
